@@ -17,12 +17,30 @@
 	}
 </script>
 
-{#if conversations.error}<p class="error" role="alert">{conversations.error}</p>{/if}
+{#if conversations.error}
+	<p
+		class="error"
+		role="alert"
+	>
+		{conversations.error}
+	</p>
+{/if}
 <ul>
 	{#each conversations.list as c (c.id)}
 		<li class:active={c.id === conversations.activeId}>
-			<button class="title" onclick={() => pick(c.id)}>{c.title || "Новый чат"}</button>
-			<button class="icon-btn" aria-label="Удалить чат" onclick={() => remove(c.id, c.title)}>×</button>
+			<button
+				class="title"
+				onclick={() => pick(c.id)}
+			>
+				{c.title || "Новый чат"}
+			</button>
+			<button
+				class="icon-btn"
+				aria-label="Удалить чат"
+				onclick={() => remove(c.id, c.title)}
+			>
+				×
+			</button>
 		</li>
 	{:else}
 		<li class="empty">Пока пусто. Начните чат.</li>

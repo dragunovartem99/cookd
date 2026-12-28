@@ -7,7 +7,13 @@
 	<div>
 		{#each [1, 2, 3, 4, 5] as n (n)}
 			<label class:on={n <= value}>
-				<input type="radio" name="taste" value={n} required bind:group={value} />
+				<input
+					type="radio"
+					name="taste"
+					value={n}
+					required
+					bind:group={value}
+				/>
 				<span aria-hidden="true">★</span>
 				<span class="sr">{n} из 5</span>
 			</label>

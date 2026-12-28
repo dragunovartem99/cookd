@@ -19,11 +19,21 @@
 	});
 </script>
 
-<div class="shell" data-drawer={drawer}>
+<div
+	class="shell"
+	data-drawer={drawer}
+>
 	<aside class="left"><Sidebar onpick={() => (drawer = "none")} /></aside>
-	<ChatView onmenu={() => (drawer = "left")} onkitchen={() => (drawer = "right")} />
+	<ChatView
+		onmenu={() => (drawer = "left")}
+		onkitchen={() => (drawer = "right")}
+	/>
 	<aside class="right"><KitchenPanel /></aside>
-	<button class="scrim" aria-label="Закрыть панель" onclick={() => (drawer = "none")}></button>
+	<button
+		class="scrim"
+		aria-label="Закрыть панель"
+		onclick={() => (drawer = "none")}
+	></button>
 </div>
 
 <style>

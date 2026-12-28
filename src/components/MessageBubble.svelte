@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { ViewMessage } from "@/lib/chat.svelte";
-
 	import { renderMarkdown } from "@/lib/markdown";
 
 	import Thumb from "./Thumb.svelte";

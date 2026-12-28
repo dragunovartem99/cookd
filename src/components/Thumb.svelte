@@ -1,7 +1,6 @@
 <script lang="ts">
-	import type { ViewImage } from "@/lib/chat.svelte";
-
 	import { imageUrl } from "@/lib/api/images";
+	import type { ViewImage } from "@/lib/chat.svelte";
 
 	let { image, onremove }: { image: ViewImage; onremove?: () => void } = $props();
 
@@ -19,9 +18,20 @@
 </script>
 
 <span class="thumb">
-	{#if src}<img {src} alt="Вложение" />{/if}
+	{#if src}
+		<img
+			{src}
+			alt="Вложение"
+		/>
+	{/if}
 	{#if onremove}
-		<button class="remove" aria-label="Убрать фото" onclick={onremove}>×</button>
+		<button
+			class="remove"
+			aria-label="Убрать фото"
+			onclick={onremove}
+		>
+			×
+		</button>
 	{/if}
 </span>
 

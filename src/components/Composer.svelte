@@ -21,10 +21,9 @@
 	}
 
 	function onkeydown(event: KeyboardEvent) {
-		if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
-			event.preventDefault();
-			void submit();
-		}
+		if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+		event.preventDefault();
+		void submit();
 	}
 
 	function onsubmit(event: SubmitEvent) {
@@ -33,23 +32,24 @@
 	}
 
 	function onpick(event: Event & { currentTarget: HTMLInputElement }) {
-		void photos.add([...(event.currentTarget.files ?? [])]);
-		event.currentTarget.value = "";
+		void photos.pick(event.currentTarget);
 	}
 
 	function onpaste(event: ClipboardEvent) {
-		const files = [...(event.clipboardData?.files ?? [])];
-		if (files.some((f) => f.type.startsWith("image/"))) {
-			event.preventDefault();
-			void photos.add(files);
-		}
+		void photos.paste(event);
 	}
 </script>
 
-<form onsubmit={onsubmit}>
+<form {onsubmit}>
 	<AttachmentTray {photos} />
 	<div class="bar">
-		<button type="button" class="btn" onclick={() => picker?.click()}>Фото</button>
+		<button
+			type="button"
+			class="btn"
+			onclick={() => picker?.click()}
+		>
+			Фото
+		</button>
 		<input
 			bind:this={picker}
 			type="file"
@@ -67,9 +67,20 @@
 			{onpaste}
 		></textarea>
 		{#if chat.busy}
-			<button type="button" class="btn" onclick={() => chat.stop()}>Стоп</button>
+			<button
+				type="button"
+				class="btn"
+				onclick={() => chat.stop()}
+			>
+				Стоп
+			</button>
 		{:else}
-			<button class="btn primary" disabled={!canSend}>Отправить</button>
+			<button
+				class="btn primary"
+				disabled={!canSend}
+			>
+				Отправить
+			</button>
 		{/if}
 	</div>
 </form>

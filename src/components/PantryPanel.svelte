@@ -6,10 +6,18 @@
 </script>
 
 <IngredientForm />
-{#if pantry.error}<p class="error" role="alert">{pantry.error}</p>{/if}
+{#if pantry.error}
+	<p
+		class="error"
+		role="alert"
+	>
+		{pantry.error}
+	</p>
+{/if}
 {#if pantry.items.length === 0}
 	<p class="empty">
-		Перечислите, что обычно покупаете. Когда что-то закончится, отключите. Список сохранится до следующего раза.
+		Перечислите, что обычно покупаете. Когда что-то закончится, отключите. Список сохранится до
+		следующего раза.
 	</p>
 {/if}
 {#if pantry.inStock.length > 0}

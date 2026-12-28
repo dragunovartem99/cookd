@@ -8,7 +8,10 @@
 </script>
 
 <div class="panel">
-	<div class="tabs" role="tablist">
+	<div
+		class="tabs"
+		role="tablist"
+	>
 		<button
 			class="tab"
 			role="tab"
@@ -26,7 +29,10 @@
 			Дневник
 		</button>
 	</div>
-	<div class="body" role="tabpanel">
+	<div
+		class="body"
+		role="tabpanel"
+	>
 		{#if tab === "pantry"}<PantryPanel />{:else}<JournalPanel />{/if}
 	</div>
 </div>

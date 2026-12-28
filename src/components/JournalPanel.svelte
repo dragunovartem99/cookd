@@ -6,11 +6,21 @@
 </script>
 
 <JournalForm />
-{#if journal.error}<p class="error" role="alert">{journal.error}</p>{/if}
+{#if journal.error}
+	<p
+		class="error"
+		role="alert"
+	>
+		{journal.error}
+	</p>
+{/if}
 <ul>
-	{#each journal.entries as entry (entry.id)}<JournalEntryItem {entry} />{:else}
+	{#each journal.entries as entry (entry.id)}
+		<JournalEntryItem {entry} />
+	{:else}
 		<li class="empty">
-			Пока ничего не записано. После готовки отметьте, как получилось и сколько это заняло. Я запомню на будущее.
+			Пока ничего не записано. После готовки отметьте, как получилось и сколько это заняло. Я
+			запомню на будущее.
 		</li>
 	{/each}
 </ul>
