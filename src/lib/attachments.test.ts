@@ -15,6 +15,12 @@ vi.mock("@/lib/image", () => ({
 
 const photo = (name: string) => new File(["x"], name, { type: "image/jpeg" });
 
+const pasteEvent = (files: File[]) => {
+	const event = new Event("paste", { cancelable: true });
+	Object.defineProperty(event, "clipboardData", { value: { files } });
+	return event as ClipboardEvent;
+};
+
 describe("Attachments", () => {
 	it("adds photos and ignores files that are not images", async () => {
 		const photos = new Attachments();
@@ -34,6 +40,20 @@ describe("Attachments", () => {
 		await photos.add([photo("a.jpg"), photo("broken.jpg")]);
 		expect(photos.items).toHaveLength(1);
 		expect(photos.problem).toBe("Не удалось прочитать фото");
+	});
+
+	it("pastes image files and prevents default only for images", async () => {
+		const photos = new Attachments();
+
+		const textEvent = pasteEvent([new File(["x"], "notes.txt", { type: "text/plain" })]);
+		await photos.paste(textEvent);
+		expect(textEvent.defaultPrevented).toBe(false);
+		expect(photos.items).toHaveLength(0);
+
+		const imageEvent = pasteEvent([photo("p.jpg")]);
+		await photos.paste(imageEvent);
+		expect(imageEvent.defaultPrevented).toBe(true);
+		expect(photos.items.map((a) => a.key)).toEqual(["p.jpg"]);
 	});
 
 	it("hands everything over on take", async () => {

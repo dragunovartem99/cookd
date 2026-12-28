@@ -19,7 +19,10 @@
 	}
 </script>
 
-<section bind:this={list} {onscroll}>
+<section
+	bind:this={list}
+	{onscroll}
+>
 	<div class="column">
 		{#if chat.loading}
 			<p class="hint">Загрузка…</p>
@@ -27,7 +30,10 @@
 			<EmptyChat />
 		{/if}
 		{#each chat.messages as message (message.key)}
-			<MessageBubble {message} streaming={chat.busy && message === chat.messages.at(-1)} />
+			<MessageBubble
+				{message}
+				streaming={chat.busy && message === chat.messages.at(-1)}
+			/>
 		{/each}
 	</div>
 </section>

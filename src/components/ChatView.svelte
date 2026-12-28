@@ -14,12 +14,29 @@
 
 <main>
 	<header>
-		<button class="btn" onclick={onmenu}>Чаты</button>
+		<button
+			class="btn"
+			onclick={onmenu}
+		>
+			Чаты
+		</button>
 		<h2>{title}</h2>
-		<button class="btn" onclick={onkitchen}>Кухня</button>
+		<button
+			class="btn"
+			onclick={onkitchen}
+		>
+			Кухня
+		</button>
 	</header>
 	<MessageList />
-	{#if chat.error}<p class="error" role="alert">{chat.error}</p>{/if}
+	{#if chat.error}
+		<p
+			class="error"
+			role="alert"
+		>
+			{chat.error}
+		</p>
+	{/if}
 	{#if chat.notice}<p class="notice">{chat.notice}</p>{/if}
 	<Composer />
 </main>

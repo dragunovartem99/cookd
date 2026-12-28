@@ -29,7 +29,12 @@
 		bind:value={text}
 		{onkeydown}
 	></textarea>
-	<button class="btn primary" disabled={busy || !text.trim()}>Добавить</button>
+	<button
+		class="btn primary"
+		disabled={busy || !text.trim()}
+	>
+		Добавить
+	</button>
 </form>
 
 <style>

@@ -25,7 +25,12 @@
 <main>
 	<form onsubmit={submit}>
 		<h1>cookd</h1>
-		<label class="label" for="password">Пароль</label>
+		<label
+			class="label"
+			for="password"
+		>
+			Пароль
+		</label>
 		<input
 			id="password"
 			class="input"
@@ -34,8 +39,18 @@
 			required
 			bind:value={password}
 		/>
-		{#if error}<p class="error" role="alert">{error}</p>{/if}
-		<button class="btn primary" disabled={busy || !password}>
+		{#if error}
+			<p
+				class="error"
+				role="alert"
+			>
+				{error}
+			</p>
+		{/if}
+		<button
+			class="btn primary"
+			disabled={busy || !password}
+		>
 			{busy ? "Входим…" : "Войти"}
 		</button>
 	</form>

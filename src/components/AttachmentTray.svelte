@@ -9,11 +9,21 @@
 {#if photos.items.length > 0}
 	<div class="thumbs">
 		{#each photos.items as a (a.key)}
-			<Thumb image={{ url: a.previewUrl }} onremove={() => photos.remove(a.key)} />
+			<Thumb
+				image={{ url: a.previewUrl }}
+				onremove={() => photos.remove(a.key)}
+			/>
 		{/each}
 	</div>
 {/if}
-{#if photos.problem}<p class="error" role="alert">{photos.problem}</p>{/if}
+{#if photos.problem}
+	<p
+		class="error"
+		role="alert"
+	>
+		{photos.problem}
+	</p>
+{/if}
 
 <style>
 	.thumbs {

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { session } from "@/lib/session.svelte";
 	import { openConversation } from "@/lib/navigation";
+	import { session } from "@/lib/session.svelte";
 
 	import ConversationList from "./ConversationList.svelte";
 
@@ -14,9 +14,19 @@
 
 <nav>
 	<h1>cookd</h1>
-	<button class="btn primary" onclick={startNew}>Новый чат</button>
+	<button
+		class="btn primary"
+		onclick={startNew}
+	>
+		Новый чат
+	</button>
 	<ConversationList {onpick} />
-	<button class="btn signout" onclick={() => session.end()}>Выйти</button>
+	<button
+		class="btn signout"
+		onclick={() => session.end()}
+	>
+		Выйти
+	</button>
 </nav>
 
 <style>

@@ -1,6 +1,5 @@
 <script lang="ts">
 	import type { Ingredient } from "@/lib/api";
-
 	import { pantry } from "@/lib/pantry.svelte";
 
 	let { item }: { item: Ingredient } = $props();
@@ -17,7 +16,13 @@
 		/>
 		<span>{item.name}</span>
 	</label>
-	<button class="icon-btn" aria-label="Убрать {item.name}" onclick={() => pantry.remove(item)}>×</button>
+	<button
+		class="icon-btn"
+		aria-label="Убрать {item.name}"
+		onclick={() => pantry.remove(item)}
+	>
+		×
+	</button>
 </li>
 
 <style>

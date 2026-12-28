@@ -23,6 +23,19 @@ export class Attachments {
 		}
 	}
 
+	async pick(input: HTMLInputElement) {
+		await this.add([...(input.files ?? [])]);
+		input.value = "";
+	}
+
+	async paste(event: ClipboardEvent) {
+		const files = [...(event.clipboardData?.files ?? [])];
+		if (!files.some((f) => f.type.startsWith("image/"))) return;
+
+		event.preventDefault();
+		await this.add(files);
+	}
+
 	remove(key: string) {
 		this.items = this.items.filter((a) => a.key !== key);
 	}
