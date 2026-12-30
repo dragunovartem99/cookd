@@ -5,6 +5,7 @@
 	"scripts": {
 		"build": "svelte-check --tsconfig ./tsconfig.app.json && vite build",
 		"dev": "vite",
+		"flow": "flow",
 		"format": "oxfmt",
 		"format:check": "oxfmt --check",
 		"lint": "oxlint --fix",
@@ -22,6 +23,7 @@
 		"svelte": "^5.57.1"
 	},
 	"devDependencies": {
+		"@dragunovartem99/flow": "^1.0.0",
 		"@dragunovartem99/oxfmt-config": "^2.1.0",
 		"@dragunovartem99/oxlint-config": "^3.1.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.0",
